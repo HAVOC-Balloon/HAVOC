@@ -29,3 +29,10 @@ void Barometer::collectData(Data &data) {
     data.atmo.alt = getAltitude().value_or(data.atmo.alt);
     data.atmo.humidity = getHumidity().value_or(data.atmo.humidity);
 }
+
+void TemperatureSensor::collectData(Data &data) {
+    if (dataReady.isComplete() && prefetchData()) {
+        dataReady.reset();
+    }
+    data.thermistor.temperature = readCelsius().value_or(data.thermistor.temperature);
+}

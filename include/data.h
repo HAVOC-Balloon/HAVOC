@@ -61,6 +61,10 @@ struct Target {
 enum Solenoids { SOLENOIDS_OFF = 0, CLOCKWISE = 1, COUNTERCLOCKWISE = 2 };
 // TODO Add in error for error LEDs and stuff
 
+struct CircuitTemperature {
+    float temperature;
+};
+
 struct Data {
     unsigned long packetCount = 0;
     unsigned long missionTime = 0;  // ms
@@ -72,4 +76,5 @@ struct Data {
     Atmospheric atmo;
     Target target;
     Solenoids solenoids = SOLENOIDS_OFF;
+    CircuitTemperature thermistor;
 };
