@@ -83,21 +83,3 @@ public:
 
 // TODO THERMISTER?? I HARDLY KNOWER
 // Assigned: Alexander for Code; Titan for Math (readCelsius)
-class TemperatureSensor : public Sensor {
-public:
-    void collectData(Data &data);
-    virtual std::optional<float> readCelsius() = 0;
-};
-
-class thermistor : public TemperatureSensor {
-private:
-    int pinNum;
-    // std::optional<float> voltage = std::nullopt;
-    //maybe some more floats if needed
-    std::optional<float> temperature = std::nullopt;
-public:
-    void init();
-    bool prefetchData();
-    thermistor(int);
-    std::optional<float> readCelsius();//converts the analog voltage to Celsius
-};
