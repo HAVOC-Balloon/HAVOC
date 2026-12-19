@@ -18,7 +18,7 @@ void NTC::init(){
   analogReadAveraging(4);
 }
 
-float NTC::readCelsius(int pin) {
+std::optional<float> NTC::readCelsius(int pin) {
   // Average several samples to reduce noise
   uint32_t sum = 0;
   for (int i = 0; i < NUM_SAMPLES; i++) {
@@ -40,10 +40,4 @@ float NTC::readCelsius(int pin) {
 
 bool NTC::prefetchData(){
   return true; //Since its just a read you don't need to prefetch data, but it yelled at me to
-}
-
-void NTC::collectData(Data &data){
-  data.temp1 = readCelsius(config.pins.thermistor1);
-  data.temp2 = readCelsius(config.pins.thermistor2);
-
 }

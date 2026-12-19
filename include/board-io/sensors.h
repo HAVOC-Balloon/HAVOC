@@ -41,6 +41,7 @@ public:
 class Thermistor: public Sensor {
 public:
     void collectData(Data &data);
+    virtual std::optional<float> readCelsius(int pin) = 0;
 };
 
 class BNO055 : public IMU {
@@ -86,10 +87,12 @@ public:
 };
 
 class NTC: public Thermistor{
+private:
+    std::optional<float> temperature1 = std::nullopt;
+    std::optional<float> temperature2 = std::nullopt;
 public:
     void init();
-    void collectData(Data &data);
     //Since its just a read you don't need to prefetch data, but it yelled at me to
     bool prefetchData();
-    float readCelsius(int pin);
+    std::optional<float> readCelsius(int pin);
 };

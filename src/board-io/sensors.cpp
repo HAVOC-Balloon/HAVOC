@@ -1,5 +1,5 @@
 #include "board-io/sensors.h"
-
+#include <havoc.h>
 #include "data.h"
 
 void IMU::collectData(Data &data) {
@@ -28,4 +28,12 @@ void Barometer::collectData(Data &data) {
     data.atmo.temperature = getTemperature().value_or(data.atmo.temperature);
     data.atmo.alt = getAltitude().value_or(data.atmo.alt);
     data.atmo.humidity = getHumidity().value_or(data.atmo.humidity);
+}
+
+void Thermistor::collectData(Data &data) {
+    if (dataReady.isComplete() && prefetchData()) {
+        dataReady.reset();
+    }
+    data.thermistor.temperature1 = readCelsius(config.pins.thermistor1).value_or(data.thermistor.temperature1);
+    data.thermistor.temperature2 = readCelsius(config.pins.thermistor2).value_or(data.thermistor.temperature2);
 }
